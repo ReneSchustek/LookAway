@@ -21,7 +21,7 @@
     <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.15" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
     <PackageVersion Include="Microsoft.Win32.SystemEvents" Version="10.0.15" />
-    <PackageVersion Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
+    <PackageVersion Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
     <PackageVersion Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
   </ItemGroup>
 
@@ -29,10 +29,10 @@
     <!-- Nur im Messprojekt tests/LookAway.Benchmarks; nicht Teil des ausgelieferten Programms. -->
     <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.1" />
     <!-- xUnit v3 ohne Microsoft Testing Platform: Die Tests laufen weiter über VSTest, sodass
          dotnet test, coverlet.collector und die Gates unverändert bleiben. -->
-    <PackageVersion Include="xunit.v3.mtp-off" Version="4.0.3" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <PackageVersion Include="xunit.v3.mtp-off" Version="4.0.4" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
   </ItemGroup>
 </Project>

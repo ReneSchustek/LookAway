@@ -83,7 +83,7 @@ msbuild src/LookAway.App/LookAway.App.csproj -p:Configuration=Release -p:Platfor
 
 ## Architektur
 
-Das Projekt folgt einer klassischen Schichtenarchitektur mit strikter Abhängigkeitsrichtung von aussen nach innen:
+Das Projekt folgt einer klassischen Schichtenarchitektur mit strikter Abhängigkeitsrichtung von außen nach innen:
 
 ```
 App  →  Core  ←  Data

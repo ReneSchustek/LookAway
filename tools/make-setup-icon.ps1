@@ -4,8 +4,7 @@ Add-Type -AssemblyName System.Drawing
 $ErrorActionPreference = 'Stop'
 
 $repo = Split-Path -Parent $PSScriptRoot
-$src = 'F:\Entwicklung\_Icons\LookAway.png'
-if (-not (Test-Path $src)) { $src = Join-Path $repo 'src\LookAway.App\Assets\LookAwayLogo.png' }
+$src = Join-Path $repo 'src\LookAway.App\Assets\LookAwayLogo.png'
 $out = Join-Path $repo 'installer\setup-icon.ico'
 $sizes = @(16, 24, 32, 48, 64)
 

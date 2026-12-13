@@ -27,7 +27,7 @@
 
 .EXAMPLE
     ./tools/sign-release.ps1 -PackagePath dist/LookAway-Portable-v1.2.0.zip `
-                             -KeyPath F:\Entwicklung\LookAway-signing\private-key.pem
+                             -KeyPath <Pfad>\private-key.pem
 #>
 [CmdletBinding()]
 param(

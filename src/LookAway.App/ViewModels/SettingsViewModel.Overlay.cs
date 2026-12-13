@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using LookAway.App.Services;
 using LookAway.Core.Domain;
 using LookAway.Core.Entities;
 using LookAway.Core.Enums;
@@ -24,7 +25,14 @@ internal sealed partial class SettingsViewModel
     public partial string? BreakOverlayImagePath { get; set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(OverlayImageName))]
+    public partial string? BreakOverlayBundledImage { get; set; }
+
+    [ObservableProperty]
     public partial int BreakOverlayImageDimPercent { get; set; }
+
+    /// <summary>Die Kacheln der mitgelieferten Bilder in der Reihenfolge des Katalogs.</summary>
+    public IReadOnlyList<BundledImageOption> BundledImages { get; private set; } = [];
 
     /// <summary>Auswählbare Arten des Overlay-Hintergrunds mit lokalisierter Beschriftung.</summary>
     public IReadOnlyList<SettingsOption<OverlayBackground>> OverlayBackgrounds { get; private set; } = [];
@@ -36,9 +44,10 @@ internal sealed partial class SettingsViewModel
     /// Dateiname des gewählten Bilds, oder der Hinweis, dass noch keines gewählt ist. Der volle
     /// Pfad bliebe in der schmalen Karte unlesbar.
     /// </summary>
-    public string OverlayImageName => string.IsNullOrWhiteSpace(BreakOverlayImagePath)
-        ? _localization.GetText(SettingsTextKeys.PauseActionsOverlayImageNone)
-        : Path.GetFileName(BreakOverlayImagePath);
+    public string OverlayImageName => BundledImages.FirstOrDefault(option => option.Id == BreakOverlayBundledImage)?.Title
+        ?? (string.IsNullOrWhiteSpace(BreakOverlayImagePath)
+            ? _localization.GetText(SettingsTextKeys.PauseActionsOverlayImageNone)
+            : Path.GetFileName(BreakOverlayImagePath));
 
     /// <summary>Untere Grenze der Abdunklung über dem Bild.</summary>
     public int OverlayImageDimMin => Settings.MinOverlayImageDimPercent;
@@ -67,6 +76,23 @@ internal sealed partial class SettingsViewModel
         }
 
         BreakOverlayImagePath = path;
+        BreakOverlayBundledImage = null;
+        SelectOverlayBackground(OverlayBackground.Image);
+        return true;
+    }
+
+    /// <summary>Wählt eines der mitgelieferten Bilder; ein eigenes Bild tritt dafür zurück.</summary>
+    /// <param name="id">Kennung des Bilds.</param>
+    /// <returns><c>false</c>, wenn es die Kennung im Katalog nicht gibt.</returns>
+    public bool UseBundledImage(string id)
+    {
+        if (BundledOverlayImages.Find(id) is null)
+        {
+            return false;
+        }
+
+        BreakOverlayBundledImage = id;
+        BreakOverlayImagePath = null;
         SelectOverlayBackground(OverlayBackground.Image);
         return true;
     }
@@ -91,6 +117,7 @@ internal sealed partial class SettingsViewModel
         BreakOverlayColor = HexColor.FlattenOverWhite(settings.BreakOverlayColor);
         SelectOverlayBackground(settings.BreakOverlayBackground);
         BreakOverlayImagePath = settings.BreakOverlayImagePath;
+        BreakOverlayBundledImage = BundledOverlayImages.Find(settings.BreakOverlayBundledImage)?.Id;
         BreakOverlayImageDimPercent = settings.BreakOverlayImageDimPercent;
     }
 
@@ -99,8 +126,29 @@ internal sealed partial class SettingsViewModel
         settings.BreakOverlayColor = BreakOverlayColor;
         settings.BreakOverlayBackground = SelectedOverlayBackgroundOption?.Value ?? OverlayBackground.Color;
         settings.BreakOverlayImagePath = BreakOverlayImagePath;
+        settings.BreakOverlayBundledImage = BreakOverlayBundledImage;
         settings.BreakOverlayImageDimPercent = Math.Clamp(BreakOverlayImageDimPercent, OverlayImageDimMin, OverlayImageDimMax);
     }
 
     partial void OnBreakOverlayColorChanged(string value) => NotifyPersistCommands();
+
+    partial void OnBreakOverlayBundledImageChanged(string? value)
+    {
+        foreach (BundledImageOption option in BundledImages)
+        {
+            option.IsSelected = option.Id == value;
+        }
+    }
+
+    // Eine Kachel je Bild des Katalogs. Der Titel folgt der Sprache; die Vorschau fehlt nur, wenn die
+    // Datei der Installation fehlt, und die Kachel zeigt dann den Titel allein.
+    private void BuildBundledImages()
+    {
+        BundledImages = BundledOverlayImages.All
+            .Select(image => new BundledImageOption(
+                image.Id,
+                () => _localization.GetText(image.TitleKey),
+                BundledBackgrounds.PathFor(image.Id)))
+            .ToList();
+    }
 }

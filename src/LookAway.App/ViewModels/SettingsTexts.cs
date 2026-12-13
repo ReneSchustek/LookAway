@@ -172,6 +172,12 @@ internal sealed class SettingsTexts : ObservableObject
     /// <summary>Beschriftung des Knopfs „Bild wählen“.</summary>
     public string OverlayImageChooseLabel => _localization.GetText(SettingsTextKeys.PauseActionsOverlayImageChoose);
 
+    /// <summary>Überschrift über den mitgelieferten Bildern.</summary>
+    public string BundledImagesLabel => _localization.GetText(SettingsTextKeys.PauseActionsBundledImages);
+
+    /// <summary>Überschrift über der Wahl eines eigenen Bilds.</summary>
+    public string OwnImageLabel => _localization.GetText(SettingsTextKeys.PauseActionsOwnImage);
+
     /// <summary>Beschriftung des Reglers für die Abdunklung über dem Bild.</summary>
     public string OverlayImageDimLabel => _localization.GetText(SettingsTextKeys.PauseActionsOverlayImageDim);
 

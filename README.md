@@ -25,8 +25,8 @@ sich sein eigenes ein. Alle Daten bleiben auf dem eigenen Rechner.
 - **Sieben Pausenmodelle:** Pomodoro, Modifiziertes Pomodoro, Ultradianer Rhythmus, Physical Counter,
   Kurze Pausen, Aufgabenbasiert und gesetzliche Empfehlung, dazu eigene Intervalle
 - **Abgedunkelter Pausen-Bildschirm:** Ein ruhiges Vollbild zeigt Countdown und Übung und endet
-  jederzeit mit **ESC**. Wahlweise auf allen Monitoren, in frei wählbarer Farbe oder mit einem eigenen
-  Bild
+  jederzeit mit **ESC**. Wahlweise auf allen Monitoren, in frei wählbarer Farbe, mit einem eigenen Bild
+  oder mit einem von vierzehn mitgelieferten Bildern (Wald, Tiere, Meer, Sonnenuntergang, Berge, Seen)
 - **Zurückhaltend:** pausiert bei Inaktivität, hält Erinnerungen zurück, solange Vollbild-Anwendungen
   laufen, und beginnt die Arbeitszeit nach einer längeren Abwesenheit von vorn
 - **Pause-Aktionen:** Bildschirm dimmen (DDC/CI) und Medienwiedergabe anhalten
@@ -54,7 +54,7 @@ Weitere Ansichten (Pausen-Bildschirm, Einstellungen, Hotkeys) liegen unter
 
 ## Installation
 
-Aktuelle Version: **[v1.5.2](https://github.com/ReneSchustek/LookAway/releases/latest)**. Die fertige Anwendung liegt auf der
+Aktuelle Version: **[v1.6.0](https://github.com/ReneSchustek/LookAway/releases/latest)**. Die fertige Anwendung liegt auf der
 [Releases-Seite](https://github.com/ReneSchustek/LookAway/releases/latest), als **Setup.exe** und als
 **portables ZIP**.
 
@@ -167,6 +167,9 @@ Wer das Projekt wieder aufnimmt, geht so vor:
 ## Lizenz
 
 MIT-Lizenz, siehe [LICENSE](LICENSE).
+
+Die mitgelieferten Hintergrundbilder sind gemeinfrei oder stehen unter CC0; Quelle, Urheber und Lizenz je Bild
+nennt [`docs/bildnachweis.md`](docs/bildnachweis.md).
 
 Die mitgelieferten Schriften **Roboto Flex** und **Roboto Mono** stehen unter der SIL Open Font
 License 1.1; die Lizenztexte liegen bei den Schriftdateien unter `src/LookAway.App/Assets/Fonts/`

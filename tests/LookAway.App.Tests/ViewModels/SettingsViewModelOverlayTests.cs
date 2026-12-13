@@ -1,5 +1,6 @@
 using LookAway.App.Tests.Fakes;
 using LookAway.App.ViewModels;
+using LookAway.Core.Domain;
 using LookAway.Core.Entities;
 using LookAway.Core.Enums;
 using LookAway.Core.Localization;
@@ -150,5 +151,102 @@ public sealed class SettingsViewModelOverlayTests : IDisposable
         _viewModel.ReportOverlayImagePickFailed(new InvalidOperationException("Dialog gescheitert"));
 
         Assert.Null(_viewModel.BreakOverlayImagePath);
+    }
+
+    [Fact]
+    public async Task BundledImages_ListsEveryPictureOfTheCatalogWithItsTitle()
+    {
+        await _viewModel.LoadAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(BundledOverlayImages.All.Select(image => image.Id), _viewModel.BundledImages.Select(option => option.Id));
+        Assert.All(_viewModel.BundledImages, option => Assert.Equal(_texts.GetText(BundledOverlayImages.TitleKeyPrefix + option.Id), option.Title));
+    }
+
+    /// <remarks>Ein mitgeliefertes Bild ersetzt das eigene: Der Pfad wird leer, die Kachel gilt als gewählt.</remarks>
+    [Fact]
+    public async Task UseBundledImage_ReplacesTheOwnPictureAndMarksTheTile()
+    {
+        await _viewModel.LoadAsync(TestContext.Current.CancellationToken);
+        _viewModel.SelectOverlayBackground(OverlayBackground.Color);
+
+        bool taken = _viewModel.UseBundledImage("squirrel");
+
+        Assert.True(taken);
+        Assert.True(_viewModel.IsOverlayImageSelected);
+        Assert.Null(_viewModel.BreakOverlayImagePath);
+        Assert.Equal("squirrel", _viewModel.BreakOverlayBundledImage);
+        Assert.Equal(["squirrel"], _viewModel.BundledImages.Where(option => option.IsSelected).Select(option => option.Id));
+        Assert.Equal(_texts.GetText(BundledOverlayImages.TitleKeyPrefix + "squirrel"), _viewModel.OverlayImageName);
+    }
+
+    [Fact]
+    public async Task UseBundledImage_WithAnUnknownId_ChangesNothing()
+    {
+        await _viewModel.LoadAsync(TestContext.Current.CancellationToken);
+
+        bool taken = _viewModel.UseBundledImage("gibt-es-nicht");
+
+        Assert.False(taken);
+        Assert.Null(_viewModel.BreakOverlayBundledImage);
+        Assert.Equal(Picture, _viewModel.BreakOverlayImagePath);
+    }
+
+    [Fact]
+    public async Task UseOverlayImage_AfterABundledOne_TakesTheOwnPictureAndClearsTheTile()
+    {
+        await _viewModel.LoadAsync(TestContext.Current.CancellationToken);
+        _ = _viewModel.UseBundledImage("squirrel");
+
+        _ = _viewModel.UseOverlayImage(@"D:\Fotos\see.png");
+
+        Assert.Null(_viewModel.BreakOverlayBundledImage);
+        Assert.DoesNotContain(_viewModel.BundledImages, option => option.IsSelected);
+        Assert.Equal("see.png", _viewModel.OverlayImageName);
+    }
+
+    [Fact]
+    public async Task Save_StoresTheBundledPictureByItsId()
+    {
+        await _viewModel.LoadAsync(TestContext.Current.CancellationToken);
+        _ = _viewModel.UseBundledImage("sea-waves");
+
+        await _viewModel.SaveCommand.ExecuteAsync(null);
+
+        Settings saved = await _repository.LoadAsync(TestContext.Current.CancellationToken);
+        Assert.Equal(OverlayBackground.Image, saved.BreakOverlayBackground);
+        Assert.Equal("sea-waves", saved.BreakOverlayBundledImage);
+        Assert.Null(saved.BreakOverlayImagePath);
+    }
+
+    /// <remarks>Eine gespeicherte Kennung, die es im Katalog nicht gibt, wird beim Laden verworfen.</remarks>
+    [Fact]
+    public async Task Load_DropsABundledIdThatIsNotInTheCatalog()
+    {
+        Settings settings = await _repository.LoadAsync(TestContext.Current.CancellationToken);
+        settings.BreakOverlayBundledImage = "gibt-es-nicht";
+        await _repository.SaveAsync(settings, TestContext.Current.CancellationToken);
+
+        await _viewModel.LoadAsync(TestContext.Current.CancellationToken);
+
+        Assert.Null(_viewModel.BreakOverlayBundledImage);
+        Assert.Equal(Picture, _viewModel.BreakOverlayImagePath);
+    }
+
+    /// <remarks>Das Modell der Klasse bekommt eine eigene Übersetzung; nur so lässt sich die Sprache wechseln.</remarks>
+    [Fact]
+    public async Task ChangingTheLanguage_RefreshesTheTitlesOfTheTiles()
+    {
+        FakeLocalizationService texts = new();
+        using SettingsViewModel viewModel = TestSettingsViewModels.Create(
+            new SettingsFakes(_repository, new FakeAutoStartService(), texts, new FakeSoundService()),
+            new FakeUpdateChecker(UpdateInfo.NoUpdate(new Version(1, 0, 0))),
+            new FakeUpdateInstaller());
+        await viewModel.LoadAsync(TestContext.Current.CancellationToken);
+        string before = viewModel.BundledImages[0].Title;
+
+        texts.SetLanguage(Language.English);
+
+        Assert.NotEqual(before, viewModel.BundledImages[0].Title);
+        Assert.Equal(texts.GetText(BundledOverlayImages.All[0].TitleKey), viewModel.BundledImages[0].Title);
     }
 }

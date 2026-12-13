@@ -1,3 +1,4 @@
+using LookAway.Core.Domain;
 using LookAway.Core.Entities;
 using LookAway.Core.Enums;
 
@@ -13,10 +14,14 @@ namespace LookAway.Core.ValueObjects;
 /// </param>
 /// <param name="ImagePath">Pfad des Bilds, oder <c>null</c> für ein reines Farb-Overlay.</param>
 /// <param name="ImageDimPercent">Abdunklung über dem Bild in Prozent.</param>
-public sealed record OverlayBackdrop(string ColorHex, string? ImagePath, int ImageDimPercent)
+/// <param name="BundledImageId">
+/// Kennung eines mitgelieferten Bilds, oder <c>null</c>. Die Anzeige macht daraus den Dateipfad; der
+/// Pfad eines eigenen Bilds steht in <paramref name="ImagePath"/>, und beide zugleich gibt es nicht.
+/// </param>
+public sealed record OverlayBackdrop(string ColorHex, string? ImagePath, int ImageDimPercent, string? BundledImageId = null)
 {
     /// <summary>Soll ein Bild gezeigt werden?</summary>
-    public bool HasImage => ImagePath is not null;
+    public bool HasImage => ImagePath is not null || BundledImageId is not null;
 
     /// <summary>Liest das Aussehen des Overlays aus den Einstellungen.</summary>
     /// <param name="settings">Aktuelle Einstellungen.</param>
@@ -29,11 +34,18 @@ public sealed record OverlayBackdrop(string ColorHex, string? ImagePath, int Ima
     {
         ArgumentNullException.ThrowIfNull(settings);
 
-        string? imagePath = settings.BreakOverlayBackground == OverlayBackground.Image
-            && !string.IsNullOrWhiteSpace(settings.BreakOverlayImagePath)
-                ? settings.BreakOverlayImagePath
-                : null;
+        if (settings.BreakOverlayBackground != OverlayBackground.Image)
+        {
+            return new OverlayBackdrop(settings.BreakOverlayColor, null, settings.BreakOverlayImageDimPercent);
+        }
 
+        // Ein mitgeliefertes Bild geht dem eigenen vor; eine Kennung, die es nicht mehr gibt, zählt als keine.
+        if (BundledOverlayImages.Find(settings.BreakOverlayBundledImage) is { } bundled)
+        {
+            return new OverlayBackdrop(settings.BreakOverlayColor, null, settings.BreakOverlayImageDimPercent, bundled.Id);
+        }
+
+        string? imagePath = string.IsNullOrWhiteSpace(settings.BreakOverlayImagePath) ? null : settings.BreakOverlayImagePath;
         return new OverlayBackdrop(settings.BreakOverlayColor, imagePath, settings.BreakOverlayImageDimPercent);
     }
 }

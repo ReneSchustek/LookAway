@@ -94,6 +94,10 @@
     <Content Include="Assets\Fonts\RobotoMono.ttf" />
     <Content Include="Assets\Fonts\OFL-roboto-flex.txt" />
     <Content Include="Assets\Fonts\OFL-roboto-mono.txt" />
+    <!-- Mitgelieferte Hintergrundbilder für den Pausen-Bildschirm. Sie liegen als lose Dateien
+         neben der Programmdatei, weil das Overlay sie über einen Dateipfad lädt, wie ein
+         eigenes Bild auch. Quelle und Lizenz je Bild: docs/bildnachweis.md. -->
+    <Content Include="Assets\Backgrounds\*.jpg" />
   </ItemGroup>
 
   <ItemGroup>

@@ -8,6 +8,15 @@ die Versionierung an [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unveröffentlicht]
 
+## [1.6.0] – 2026-12-13
+
+### Hinzugefügt
+
+- **Vierzehn mitgelieferte Hintergrundbilder für die Pause.** In den Einstellungen unter „Pause-Aktionen“ lässt sich neben dem eigenen
+  Foto eines von vierzehn Bildern wählen: Wald, Tiere, Meer, Sonnenuntergang, Berge und Seen, alle ohne Menschen und ohne Zäune.
+  Gespeichert wird nur die Auswahl, kein Pfad; fehlt die Datei, zeigt die Pause die Farbe. Quelle und Lizenz je Bild:
+  `docs/bildnachweis.md`. Setup und ZIP werden dadurch um rund 22 MB größer.
+
 ## [1.5.2] – 2026-12-13
 
 ### Behoben
@@ -419,7 +428,8 @@ Erste vollständige Version.
 - Autostart mit Windows über den benutzerspezifischen Run-Eintrag
 - Distribution als portable ZIP und MSIX-Paket
 
-[Unveröffentlicht]: https://github.com/ReneSchustek/LookAway/compare/v1.5.2...HEAD
+[Unveröffentlicht]: https://github.com/ReneSchustek/LookAway/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/ReneSchustek/LookAway/compare/v1.5.2...v1.6.0
 [1.5.2]: https://github.com/ReneSchustek/LookAway/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/ReneSchustek/LookAway/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/ReneSchustek/LookAway/compare/v1.4.1...v1.5.0

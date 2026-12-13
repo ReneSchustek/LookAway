@@ -251,6 +251,14 @@ Monitor mit einem `BreakOverlayWindow` ab (bei `DarkenAllScreens`; sonst nur den
   an die Fenster geht. Das Fenster ist nicht durchsichtig, eine Alpha-Angabe könnte also nichts
   durchscheinen lassen — sie würde nur gegen den Fenstergrund gemischt, und der ist je Monitor
   nicht derselbe. Danach zeigen alle Monitore dieselbe Fläche.
+- Statt der Farbe kann ein Bild den Hintergrund bilden: ein eigenes (JPG/PNG) oder eines von vierzehn
+  mitgelieferten. Deren Katalog steht in `BundledOverlayImages` (Core); gespeichert wird die Kennung
+  (`Settings.BreakOverlayBundledImage`), nie ein Pfad, weil der Ordner der Installation wandert. Aus der
+  Kennung macht der Presenter über `BundledBackgrounds` den Pfad unter `Assets\Backgrounds` neben der
+  Programmdatei; fehlt die Datei, zeigt die Pause die Farbe. Die Bilder sind auf 3840 Pixel Breite
+  verkleinerte JPEG-Dateien (zusammen 22 MB, Quellen in `docs/bildnachweis.md`) und kommen über den
+  Assets-Baum in Setup und Portable-ZIP. Ein neues Bild braucht einen Katalogeintrag, die Datei, drei Titel
+  in den Sprachtabellen und eine Zeile im Bildnachweis; die Tests melden, was davon fehlt.
 - Statt der Farbe kann ein eigenes Bild (JPG/PNG) den Hintergrund bilden
   (`Settings.BreakOverlayBackground`, `BreakOverlayImagePath`, `BreakOverlayImageDimPercent`;
   zusammengefasst in `OverlayBackdrop`). Vor dem ersten Fenster liest `IOverlayImageInspector`

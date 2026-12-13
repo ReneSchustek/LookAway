@@ -81,6 +81,13 @@ public sealed partial class Settings
     public string? BreakOverlayImagePath { get; set; }
 
     /// <summary>
+    /// Kennung eines mitgelieferten Bilds (<see cref="LookAway.Core.Domain.BundledOverlayImages"/>) oder
+    /// <c>null</c>. Hat sie einen Wert, geht sie dem eigenen Bild aus <see cref="BreakOverlayImagePath"/> vor.
+    /// Eine unbekannte Kennung, etwa nach einem Rückschritt auf eine ältere Fassung, zählt als keine.
+    /// </summary>
+    public string? BreakOverlayBundledImage { get; set; }
+
+    /// <summary>
     /// Wie stark ein Overlay-Bild abgedunkelt wird, in Prozent
     /// (<see cref="MinOverlayImageDimPercent"/> bis <see cref="MaxOverlayImageDimPercent"/>).
     /// Default: <see cref="DefaultOverlayImageDimPercent"/>.

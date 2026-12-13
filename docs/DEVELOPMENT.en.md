@@ -251,6 +251,14 @@ monitor with a `BreakOverlayWindow` (with `DarkenAllScreens`; otherwise only the
   it reaches the windows. The window is not translucent, so an alpha value could not let anything
   show through — it would merely blend against the window background, which is not the same on
   every monitor. Afterwards all monitors show the identical surface.
+- A picture can form the background instead of the colour: one of your own (JPG/PNG) or one of fourteen
+  bundled ones. Their catalogue is `BundledOverlayImages` (Core); what is stored is the id
+  (`Settings.BreakOverlayBundledImage`), never a path, because the installation folder moves. The presenter
+  turns the id into the path under `Assets\Backgrounds` next to the executable through `BundledBackgrounds`;
+  if the file is missing, the break shows the colour. The pictures are JPEG files scaled to 3840 pixels wide
+  (22 MB together, sources in `docs/bildnachweis.md`) and reach the setup and the portable ZIP through the
+  assets tree. A new picture needs a catalogue entry, the file, three titles in the language tables and a
+  line in the credits; the tests report what is missing.
 - Instead of the colour, a picture of your own (JPG/PNG) can form the background
   (`Settings.BreakOverlayBackground`, `BreakOverlayImagePath`, `BreakOverlayImageDimPercent`;
   combined in `OverlayBackdrop`). Before the first window, `IOverlayImageInspector` (Core) →

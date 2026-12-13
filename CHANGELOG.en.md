@@ -8,6 +8,15 @@ and versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.6.0] – 2026-12-13
+
+### Added
+
+- **Fourteen bundled background pictures for the break.** In the settings under "Break actions" you can now choose one of
+  fourteen pictures next to your own photo: forest, animals, sea, sunset, mountains and lakes, all without people and
+  without fences. Only the choice is stored, not a path; if the file is missing, the break shows the colour. Source and
+  licence of each picture: `docs/bildnachweis.md`. The setup and the ZIP grow by about 22 MB.
+
 ## [1.5.2] – 2026-12-13
 
 ### Fixed
@@ -405,7 +414,8 @@ First complete version.
 - Autostart with Windows via the per-user Run entry
 - Distribution as a portable ZIP and an MSIX package
 
-[Unreleased]: https://github.com/ReneSchustek/LookAway/compare/v1.5.2...HEAD
+[Unreleased]: https://github.com/ReneSchustek/LookAway/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/ReneSchustek/LookAway/compare/v1.5.2...v1.6.0
 [1.5.2]: https://github.com/ReneSchustek/LookAway/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/ReneSchustek/LookAway/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/ReneSchustek/LookAway/compare/v1.4.1...v1.5.0

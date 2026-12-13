@@ -20,6 +20,7 @@ internal sealed class BreakOverlayPresenter : IBreakOverlayPresenter
     private readonly IBreakOverlayUi _ui;
     private readonly IOverlayImageInspector _imageInspector;
     private readonly ILogger<BreakOverlayPresenter> _logger;
+    private readonly string _assetsBaseDirectory;
     // Wird auf dem UI-Thread gesetzt, aber vom Timer-Consumer-Thread gelesen
     // (BreakCompletedEvent-Gate) — daher volatile für korrekte Sichtbarkeit.
     private volatile bool _isOverlayOpen;
@@ -34,7 +35,15 @@ internal sealed class BreakOverlayPresenter : IBreakOverlayPresenter
     /// <param name="ui">Öffnet, taktet und schließt die Overlay-Fenster.</param>
     /// <param name="imageInspector">Liest ein gewähltes Overlay-Bild probeweise.</param>
     /// <param name="logger">Protokolliert fehlgeschlagene Fenster-Aufbauten.</param>
-    public BreakOverlayPresenter(IBreakOverlayUi ui, IOverlayImageInspector imageInspector, ILogger<BreakOverlayPresenter> logger)
+    /// <param name="assetsBaseDirectory">
+    /// Ordner mit dem Unterordner <c>Assets</c> der mitgelieferten Bilder; <c>null</c> nimmt den Ordner der
+    /// Programmdatei. Tests geben einen eigenen Ordner vor, damit sie nicht von den Dateien des Builds abhängen.
+    /// </param>
+    public BreakOverlayPresenter(
+        IBreakOverlayUi ui,
+        IOverlayImageInspector imageInspector,
+        ILogger<BreakOverlayPresenter> logger,
+        string? assetsBaseDirectory = null)
     {
         ArgumentNullException.ThrowIfNull(ui);
         ArgumentNullException.ThrowIfNull(imageInspector);
@@ -42,6 +51,7 @@ internal sealed class BreakOverlayPresenter : IBreakOverlayPresenter
         _ui = ui;
         _imageInspector = imageInspector;
         _logger = logger;
+        _assetsBaseDirectory = assetsBaseDirectory ?? AppContext.BaseDirectory;
     }
 
     /// <inheritdoc />
@@ -62,7 +72,7 @@ internal sealed class BreakOverlayPresenter : IBreakOverlayPresenter
         OverlayRequest request = new(Interlocked.Increment(ref _generation), model, breakDuration, allScreens, onEnded);
         OverlayLook colorOnly = OverlayLook.ForColor(OpaqueBackground(backdrop.ColorHex));
 
-        if (backdrop.ImagePath is { } imagePath)
+        if ((backdrop.ImagePath ?? BundledBackgrounds.PathFor(backdrop.BundledImageId, _assetsBaseDirectory)) is { } imagePath)
         {
             _ = ShowWithImageAsync(request, imagePath, backdrop.ImageDimPercent, colorOnly);
             return;

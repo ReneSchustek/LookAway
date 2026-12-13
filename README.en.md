@@ -25,8 +25,8 @@ on your own computer.
 - **Seven break models:** Pomodoro, Modified Pomodoro, Ultradian Rhythm, Physical Counter, Short
   Breaks, Task-based and the legal recommendation, plus custom intervals
 - **Dimmed break screen:** a calm full-screen overlay shows the countdown and the exercise and ends at
-  any time with **ESC**. Optionally on all monitors, in a freely chosen colour or with a picture of
-  your own
+  any time with **ESC**. Optionally on all monitors, in a freely chosen colour, with a picture of your
+  own or with one of fourteen bundled pictures (forest, animals, sea, sunset, mountains, lakes)
 - **Unobtrusive:** pauses on inactivity, holds back reminders while full-screen applications run, and
   restarts the work timer after a longer absence
 - **Break actions:** dim the screen (DDC/CI) and pause media playback
@@ -52,7 +52,7 @@ Further views (break screen, settings, hotkeys) are in [`docs/screenshots/`](doc
 
 ## Installation
 
-Current version: **[v1.5.2](https://github.com/ReneSchustek/LookAway/releases/latest)**. The ready-to-run application is on the
+Current version: **[v1.6.0](https://github.com/ReneSchustek/LookAway/releases/latest)**. The ready-to-run application is on the
 [releases page](https://github.com/ReneSchustek/LookAway/releases/latest), as a **Setup.exe** and as a
 **portable ZIP**.
 
@@ -163,6 +163,9 @@ To pick the project up again:
 ## License
 
 MIT License, see [LICENSE](LICENSE).
+
+The bundled background pictures are in the public domain or under CC0; source, author and licence of each are
+listed in [`docs/bildnachweis.md`](docs/bildnachweis.md).
 
 The bundled typefaces **Roboto Flex** and **Roboto Mono** are licensed under the SIL Open Font
 License 1.1; the licence texts sit next to the font files in `src/LookAway.App/Assets/Fonts/`

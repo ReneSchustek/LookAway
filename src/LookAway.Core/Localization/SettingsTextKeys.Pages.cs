@@ -157,6 +157,12 @@ public static partial class SettingsTextKeys
     /// <summary>Anzeige, solange kein Bild gewählt ist.</summary>
     public const string PauseActionsOverlayImageNone = "Settings.PauseActions.OverlayImageNone";
 
+    /// <summary>Überschrift über den mitgelieferten Bildern der Auswahl.</summary>
+    public const string PauseActionsBundledImages = "Settings.PauseActions.BundledImages";
+
+    /// <summary>Überschrift über der Wahl eines eigenen Bilds.</summary>
+    public const string PauseActionsOwnImage = "Settings.PauseActions.OwnImage";
+
     /// <summary>Beschriftung des Reglers für die Abdunklung über dem Bild.</summary>
     public const string PauseActionsOverlayImageDim = "Settings.PauseActions.OverlayImageDim";
 

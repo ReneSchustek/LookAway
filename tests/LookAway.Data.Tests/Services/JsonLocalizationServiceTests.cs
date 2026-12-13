@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Text.Json;
+using LookAway.Core.Domain;
 using LookAway.Core.Enums;
 using LookAway.Core.Localization;
 using LookAway.Data.Services;
@@ -140,6 +141,22 @@ public sealed class JsonLocalizationServiceTests
         string[] missing = derived.Where(key => !keys.Contains(key)).ToArray();
 
         Assert.True(missing.Length == 0, $"Fehlende Schlüssel in {fileName}: {string.Join(", ", missing)}");
+    }
+
+    /// <remarks>Zu jedem Bild des Katalogs gehört ein Titel in jeder Sprache, und zwar ein eigener.</remarks>
+    [Theory]
+    [InlineData(Language.German)]
+    [InlineData(Language.English)]
+    [InlineData(Language.French)]
+    public void EveryBundledPicture_HasATitleInEveryLanguage(Language language)
+    {
+        JsonLocalizationService service = new(language);
+
+        string[] titles = BundledOverlayImages.All.Select(image => service.GetText(image.TitleKey)).ToArray();
+
+        Assert.All(titles, title => Assert.False(string.IsNullOrWhiteSpace(title)));
+        Assert.All(BundledOverlayImages.All, image => Assert.NotEqual(image.TitleKey, service.GetText(image.TitleKey)));
+        Assert.Equal(titles.Length, titles.Distinct(StringComparer.Ordinal).Count());
     }
 
     private static HashSet<string> LoadKeys(string fileName)

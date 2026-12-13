@@ -223,4 +223,51 @@ public sealed class BreakOverlayPresenterTests
     public void Constructor_WithoutImageInspector_Throws()
         => Assert.Throws<ArgumentNullException>(
             () => new BreakOverlayPresenter(_ui, null!, NullLogger<BreakOverlayPresenter>.Instance));
+
+    /// <remarks>Ohne die Datei neben der Programmdatei gibt es keinen Pfad: Die Pause zeigt die Farbe, ohne etwas zu prüfen.</remarks>
+    [Fact]
+    public void Show_WithABundledPictureWhoseFileIsMissing_ShowsTheColor()
+    {
+        string emptyDirectory = Path.Combine(Path.GetTempPath(), "LookAway.NoBackgrounds." + Guid.NewGuid().ToString("N"));
+        BreakOverlayPresenter presenter = new(_ui, _images, NullLogger<BreakOverlayPresenter>.Instance, emptyDirectory);
+
+        presenter.Show(
+            BreakModel.ClassicPomodoro,
+            TimeSpan.FromSeconds(30),
+            new OverlayBackdrop(Color, null, 40, "forest-fog"),
+            true,
+            _ended.Add);
+
+        Assert.Equal(OverlayLook.ForColor(OpaqueColor), _ui.Look);
+        Assert.Null(_images.InspectedPath);
+    }
+
+    /// <remarks>Liegt die Datei da, prüft der Präsenter genau diesen Pfad wie bei einem eigenen Bild.</remarks>
+    [Fact]
+    public void Show_WithABundledPicture_InspectsTheFileNextToTheProgram()
+    {
+        string baseDirectory = Path.Combine(Path.GetTempPath(), "LookAway.Backgrounds.IT." + Guid.NewGuid().ToString("N"));
+        string folder = Path.Combine(baseDirectory, "Assets", "Backgrounds");
+        _ = Directory.CreateDirectory(folder);
+        string file = Path.Combine(folder, "forest-fog.jpg");
+        File.WriteAllBytes(file, [0xFF, 0xD8]);
+        try
+        {
+            _images.Result = null;
+            BreakOverlayPresenter presenter = new(_ui, _images, NullLogger<BreakOverlayPresenter>.Instance, baseDirectory);
+
+            presenter.Show(
+                BreakModel.ClassicPomodoro,
+                TimeSpan.FromSeconds(30),
+                new OverlayBackdrop(Color, null, 40, "forest-fog"),
+                true,
+                _ended.Add);
+
+            Assert.Equal(file, _images.InspectedPath);
+        }
+        finally
+        {
+            Directory.Delete(baseDirectory, recursive: true);
+        }
+    }
 }

@@ -100,6 +100,24 @@ public sealed class JsonSettingsRepositoryTests : IDisposable
         Assert.Equal(70, loaded.BreakOverlayImageDimPercent);
     }
 
+    /// <remarks>Gespeichert wird die Kennung des mitgelieferten Bilds, nie ein Pfad in die Installation.</remarks>
+    [Fact]
+    public async Task RoundTrip_PreservesTheBundledPicture()
+    {
+        using JsonSettingsRepository repo = CreateRepository();
+        Settings original = new()
+        {
+            BreakOverlayBackground = OverlayBackground.Image,
+            BreakOverlayBundledImage = "lake-gunn",
+        };
+
+        await repo.SaveAsync(original, TestContext.Current.CancellationToken);
+        Settings loaded = await repo.LoadAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal("lake-gunn", loaded.BreakOverlayBundledImage);
+        Assert.Null(loaded.BreakOverlayImagePath);
+    }
+
     [Fact]
     public async Task RoundTrip_PreservesAllValues()
     {

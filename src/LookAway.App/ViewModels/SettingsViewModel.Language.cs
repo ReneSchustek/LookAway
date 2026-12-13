@@ -41,6 +41,10 @@ internal sealed partial class SettingsViewModel
         RefreshLabels(UpdateFrequencies);
         RefreshLabels(Appearances);
         RefreshLabels(OverlayBackgrounds);
+        foreach (BundledImageOption image in BundledImages)
+        {
+            image.RefreshTitle();
+        }
 
         // Fehlertexte in neuer Sprache, danach alle gebundenen Texte aktualisieren.
         Validate();
@@ -73,5 +77,6 @@ internal sealed partial class SettingsViewModel
         Appearances = SettingsOptions.For<AppTheme>(_localization, SettingsTextKeys.ForTheme);
         UpdateFrequencies = SettingsOptions.For<UpdateCheckFrequency>(_localization, SettingsTextKeys.ForFrequency);
         OverlayBackgrounds = SettingsOptions.For<OverlayBackground>(_localization, SettingsTextKeys.ForOverlayBackground);
+        BuildBundledImages();
     }
 }

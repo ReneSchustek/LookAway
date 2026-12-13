@@ -8,6 +8,16 @@ et la gestion des versions suit [Semantic Versioning](https://semver.org/lang/fr
 
 ## [Non publié]
 
+## [1.6.0] – 2026-12-13
+
+### Ajouté
+
+- **Quatorze images d'arrière-plan fournies pour la pause.** Dans les paramètres, sous « Actions de pause », on peut désormais
+  choisir l'une de quatorze images à côté de sa propre photo : forêt, animaux, mer, coucher de soleil, montagnes et lacs,
+  toutes sans personnes et sans clôtures. Seul le choix est enregistré, pas un chemin ; si le fichier manque, la pause
+  affiche la couleur. Source et licence de chaque image : `docs/bildnachweis.md`. Le programme d'installation et le ZIP
+  gagnent environ 22 Mo.
+
 ## [1.5.2] – 2026-12-13
 
 ### Corrigé
@@ -436,7 +446,8 @@ Première version complète.
 - Démarrage automatique avec Windows via l'entrée Run propre à l'utilisateur
 - Distribution sous forme de ZIP portable et de paquet MSIX
 
-[Non publié]: https://github.com/ReneSchustek/LookAway/compare/v1.5.2...HEAD
+[Non publié]: https://github.com/ReneSchustek/LookAway/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/ReneSchustek/LookAway/compare/v1.5.2...v1.6.0
 [1.5.2]: https://github.com/ReneSchustek/LookAway/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/ReneSchustek/LookAway/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/ReneSchustek/LookAway/compare/v1.4.1...v1.5.0

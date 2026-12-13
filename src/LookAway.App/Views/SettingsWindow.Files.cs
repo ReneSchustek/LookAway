@@ -3,6 +3,7 @@ using System.Text;
 using LookAway.Core.Domain;
 using LookAway.App.ViewModels;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using Windows.Storage;
 using Windows.Storage.Pickers;
 
@@ -55,6 +56,15 @@ internal sealed partial class SettingsWindow
         catch (COMException ex)
         {
             _viewModel.ReportOverlayImagePickFailed(ex);
+        }
+    }
+
+    // Ein Klick auf eine Kachel wählt das mitgelieferte Bild; ein eigenes Bild tritt dafür zurück.
+    private void OnBundledImageClick(object _, ItemClickEventArgs e)
+    {
+        if (e.ClickedItem is BundledImageOption option)
+        {
+            _ = _viewModel.UseBundledImage(option.Id);
         }
     }
 

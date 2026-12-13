@@ -26,7 +26,8 @@ chaque utilisateur Windows configure le sien. Toutes les données restent sur vo
   courtes, basé sur les tâches et recommandation légale, plus des intervalles personnalisés
 - **Écran de pause assombri :** une surimpression plein écran affiche le compte à rebours et
   l'exercice, et se ferme à tout moment avec **ÉCHAP**. Au choix sur tous les écrans, dans la couleur de
-  votre choix ou avec votre propre image
+  votre choix, avec votre propre image ou avec l'une des quatorze images fournies (forêt, animaux, mer, coucher
+  de soleil, montagnes, lacs)
 - **Discret :** se met en pause en cas d'inactivité, retient les rappels tant que des applications
   plein écran tournent et repart de zéro après une absence prolongée
 - **Actions de pause :** assombrir l'écran (DDC/CI) et mettre la lecture multimédia en pause
@@ -54,7 +55,7 @@ D'autres vues (écran de pause, paramètres, raccourcis) se trouvent sous
 
 ## Installation
 
-Version actuelle : **[v1.5.2](https://github.com/ReneSchustek/LookAway/releases/latest)**. L'application prête à l'emploi se trouve sur la
+Version actuelle : **[v1.6.0](https://github.com/ReneSchustek/LookAway/releases/latest)**. L'application prête à l'emploi se trouve sur la
 [page des versions](https://github.com/ReneSchustek/LookAway/releases/latest), en **Setup.exe** et en
 **ZIP portable**.
 
@@ -172,6 +173,9 @@ Pour reprendre le projet :
 ## Licence
 
 Licence MIT, voir [LICENSE](LICENSE).
+
+Les images d'arrière-plan fournies sont dans le domaine public ou sous CC0 ; la source, l'auteur et la licence de
+chacune figurent dans [`docs/bildnachweis.md`](docs/bildnachweis.md).
 
 Les polices **Roboto Flex** et **Roboto Mono** fournies avec l'application sont sous licence SIL Open Font
 License 1.1 ; les textes de licence se trouvent à côté des fichiers de police sous

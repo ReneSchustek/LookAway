@@ -390,6 +390,49 @@
                                     AutomationProperties.Name="{Binding Texts.OverlayBackgroundLabel}"
                                     MinWidth="240" />
                                 <StackPanel Spacing="12" Visibility="{Binding IsOverlayImageSelected, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock
+                                        Text="{Binding Texts.BundledImagesLabel, Converter={StaticResource UpperCase}}"
+                                        Style="{StaticResource RcSectionLabelStyle}" />
+                                    <GridView
+                                        ItemsSource="{Binding BundledImages}"
+                                        SelectionMode="None"
+                                        IsItemClickEnabled="True"
+                                        ItemClick="OnBundledImageClick"
+                                        ScrollViewer.VerticalScrollMode="Disabled"
+                                        ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                                        AutomationProperties.Name="{Binding Texts.BundledImagesLabel}">
+                                        <GridView.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Width="148" Spacing="4" AutomationProperties.Name="{Binding Title}">
+                                                    <Grid Height="84">
+                                                        <Image Height="84" Width="148" Stretch="UniformToFill">
+                                                            <Image.Source>
+                                                                <BitmapImage UriSource="{Binding PreviewUri}" DecodePixelWidth="296" />
+                                                            </Image.Source>
+                                                        </Image>
+                                                        <Border
+                                                            Visibility="{Binding IsSelected, Converter={StaticResource BoolToVisibility}}"
+                                                            Background="{ThemeResource RcPrimary}"
+                                                            HorizontalAlignment="Right"
+                                                            VerticalAlignment="Top"
+                                                            Margin="4"
+                                                            Padding="4">
+                                                            <FontIcon Glyph="&#xE73E;" FontSize="14" Foreground="{ThemeResource RcOnPrimary}" />
+                                                        </Border>
+                                                    </Grid>
+                                                    <TextBlock
+                                                        Text="{Binding Title}"
+                                                        Style="{StaticResource RcBodyTextStyle}"
+                                                        TextWrapping="Wrap"
+                                                        MaxLines="2"
+                                                        MinHeight="40" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </GridView.ItemTemplate>
+                                    </GridView>
+                                    <TextBlock
+                                        Text="{Binding Texts.OwnImageLabel, Converter={StaticResource UpperCase}}"
+                                        Style="{StaticResource RcSectionLabelStyle}" />
                                     <StackPanel Orientation="Horizontal" Spacing="12">
                                         <Button
                                             Content="{Binding Texts.OverlayImageChooseLabel}"

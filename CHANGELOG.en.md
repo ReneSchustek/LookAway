@@ -8,13 +8,22 @@ and versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.5.2] – 2026-12-13
+
 ### Fixed
 
+- **Log file with a size limit.** A failure loop could make the daily file grow without bound. It now takes at most 20 MB;
+  after that a note is written to the file and further messages are dropped until midnight.
 - **Logo in the title bar.** The reminder, the settings and the welcome window showed the default icon at
   the top left instead of the LookAway logo.
 - **The installed copy's autostart entry is kept.** When a second copy started, for example a portable one
   next to the installed one, it rewrote the entry to its own folder. An entry whose target still exists is now
   left alone; only an entry with a missing target is corrected.
+
+### Changed
+
+- **Current building blocks.** The Microsoft libraries are on version 10.0.16, the Windows App SDK on 2.7.2.
+  Nothing changes in behaviour.
 
 ## [1.5.1] – 2026-11-23
 
@@ -396,7 +405,8 @@ First complete version.
 - Autostart with Windows via the per-user Run entry
 - Distribution as a portable ZIP and an MSIX package
 
-[Unreleased]: https://github.com/ReneSchustek/LookAway/compare/v1.5.1...HEAD
+[Unreleased]: https://github.com/ReneSchustek/LookAway/compare/v1.5.2...HEAD
+[1.5.2]: https://github.com/ReneSchustek/LookAway/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/ReneSchustek/LookAway/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/ReneSchustek/LookAway/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/ReneSchustek/LookAway/compare/v1.4.0...v1.4.1

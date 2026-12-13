@@ -8,14 +8,23 @@ et la gestion des versions suit [Semantic Versioning](https://semver.org/lang/fr
 
 ## [Non publié]
 
+## [1.5.2] – 2026-12-13
+
 ### Corrigé
 
+- **Fichier journal avec limite de taille.** Une boucle d'erreurs pouvait faire croître le fichier du jour sans limite. Il
+  n'accepte désormais que 20 Mo ; ensuite une note y est inscrite et les messages suivants sont ignorés jusqu'à minuit.
 - **Logo dans la barre de titre.** Le rappel, les paramètres et la fenêtre de bienvenue affichaient en haut à
   gauche l'icône par défaut au lieu du logo LookAway.
 - **L'entrée de démarrage automatique de la copie installée est conservée.** Au démarrage d'une seconde copie,
   par exemple une copie portable à côté de la copie installée, celle-ci réécrivait l'entrée vers son propre
   dossier. Une entrée dont la cible existe encore reste désormais intacte ; seule une entrée dont la cible
   est introuvable est corrigée.
+
+### Modifié
+
+- **Composants à jour.** Les bibliothèques Microsoft passent à la version 10.0.16, le Windows App SDK à 2.7.2.
+  Le comportement ne change pas.
 
 ## [1.5.1] – 2026-11-23
 
@@ -427,7 +436,8 @@ Première version complète.
 - Démarrage automatique avec Windows via l'entrée Run propre à l'utilisateur
 - Distribution sous forme de ZIP portable et de paquet MSIX
 
-[Non publié]: https://github.com/ReneSchustek/LookAway/compare/v1.5.1...HEAD
+[Non publié]: https://github.com/ReneSchustek/LookAway/compare/v1.5.2...HEAD
+[1.5.2]: https://github.com/ReneSchustek/LookAway/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/ReneSchustek/LookAway/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/ReneSchustek/LookAway/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/ReneSchustek/LookAway/compare/v1.4.0...v1.4.1

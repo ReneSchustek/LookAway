@@ -12,7 +12,8 @@ namespace LookAway.Data.Logging;
 /// Schreibvorgänge sind durch ein Lock serialisiert. IO-Fehler werden
 /// geschluckt — Logging darf die Anwendung nicht zum Absturz bringen.
 /// Das Aufräumen alter Dateien läuft maximal einmal pro Tag, getriggert
-/// durch den ersten Schreibvorgang am neuen Tag.
+/// durch den ersten Schreibvorgang am neuen Tag. Eine Tagesdatei wächst nur bis zur
+/// Größengrenze; danach entfallen die Meldungen des Tages.
 /// </remarks>
 public sealed class RollingFileSink : IDisposable
 {
@@ -20,13 +21,20 @@ public sealed class RollingFileSink : IDisposable
     private const string LogFileSuffix = ".log";
     private const string LogFileSearchPattern = LogFilePrefix + "*" + LogFileSuffix;
 
+    // Ein gewöhnlicher Tag füllt die Datei mit einigen Kilobyte. 20 MB erreicht nur eine
+    // Fehlerschleife, die jeden Takt dieselbe Meldung schreibt; ohne Grenze liefe damit in
+    // Stunden die Platte voll.
+    private const long DefaultMaxFileBytes = 20L * 1024 * 1024;
+
     private readonly string _directory;
     private readonly int _retentionDays;
     private readonly LogMessageSanitizer _sanitizer;
     private readonly Func<DateTimeOffset> _utcNow;
     private readonly string _runTag;
     private readonly object _lock = new();
+    private readonly long _maxFileBytes;
     private DateOnly _lastRetentionRunOn = DateOnly.MinValue;
+    private DateOnly _sizeLimitNoticeOn = DateOnly.MinValue;
     private bool _disposed;
 
     /// <summary>
@@ -47,18 +55,25 @@ public sealed class RollingFileSink : IDisposable
     /// Zeilen auseinander, die alte Instanz, Update-Helfer und neue Instanz in dieselbe
     /// Tagesdatei schreiben, und verbindet die Schritte eines Updates über die Prozesse hinweg.
     /// </param>
+    /// <param name="maxFileBytes">
+    /// Größe, ab der die Tagesdatei keine weiteren Meldungen mehr aufnimmt. Eine einzelne Zeile
+    /// vermerkt das; um Mitternacht beginnt eine neue Datei.
+    /// </param>
     public RollingFileSink(
         string directory,
         int retentionDays = 7,
         LogMessageSanitizer? sanitizer = null,
         Func<DateTimeOffset>? utcNow = null,
-        string? runId = null)
+        string? runId = null,
+        long maxFileBytes = DefaultMaxFileBytes)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(directory);
         ArgumentOutOfRangeException.ThrowIfLessThan(retentionDays, 1);
+        ArgumentOutOfRangeException.ThrowIfLessThan(maxFileBytes, 1L);
 
         _directory = directory;
         _retentionDays = retentionDays;
+        _maxFileBytes = maxFileBytes;
         _sanitizer = sanitizer ?? new LogMessageSanitizer();
         _utcNow = utcNow ?? (static () => DateTimeOffset.UtcNow);
         _runTag = "[p" + (runId ?? Environment.ProcessId.ToString(CultureInfo.InvariantCulture)) + "] ";
@@ -90,14 +105,14 @@ public sealed class RollingFileSink : IDisposable
         {
             if (!_disposed)
             {
-                AppendUnderLock(today, filePath, line);
+                AppendUnderLock(today, filePath, timestamp, line);
             }
         }
     }
 
     // Hängt die Zeile an und räumt beim ersten Eintrag eines Tages alte Dateien ab. Aufrufer hält
     // die Sperre.
-    private void AppendUnderLock(DateOnly today, string filePath, string line)
+    private void AppendUnderLock(DateOnly today, string filePath, DateTimeOffset timestamp, string line)
     {
         try
         {
@@ -109,12 +124,37 @@ public sealed class RollingFileSink : IDisposable
                 _lastRetentionRunOn = today;
             }
 
+            if (new FileInfo(filePath) is { Exists: true } existing && existing.Length >= _maxFileBytes)
+            {
+                NoteSizeLimit(today, filePath, timestamp);
+                return;
+            }
+
             File.AppendAllText(filePath, line, Encoding.UTF8);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             // Ein Protokoll, das nicht schreiben kann, darf die Anwendung nicht mitreißen.
         }
+    }
+
+    // Schreibt je Tag und Prozess einen Vermerk, dass die Datei voll ist, damit beim Lesen auffällt,
+    // warum die Meldungen enden. Der Vermerk selbst darf die Grenze überschreiten.
+    private void NoteSizeLimit(DateOnly today, string filePath, DateTimeOffset timestamp)
+    {
+        if (_sizeLimitNoticeOn == today)
+        {
+            return;
+        }
+
+        string notice = FormatLine(
+            timestamp,
+            LogLevel.Warning,
+            nameof(RollingFileSink),
+            "Die Protokolldatei dieses Tages hat ihre Größengrenze erreicht; weitere Meldungen entfallen bis Mitternacht.",
+            null);
+        File.AppendAllText(filePath, notice, Encoding.UTF8);
+        _sizeLimitNoticeOn = today;
     }
 
     /// <summary>

@@ -135,6 +135,42 @@ public sealed class RegistryAutoStartServiceTests : IDisposable
         Assert.StartsWith("\"" + current + "\"", ReadRawValue(), StringComparison.Ordinal);
     }
 
+    /// <remarks>
+    /// Einträge anderer Herkunft stehen ohne Anführungszeichen in der Registry. Der Pfad reicht dann
+    /// bis zum ersten Leerzeichen; er zeigt auf eine vorhandene Datei, also bleibt der Eintrag.
+    /// </remarks>
+    [Fact]
+    public void CorrectStalePath_WithAnUnquotedEntryToAnExistingFile_LeavesItUntouched()
+    {
+        string existing = Path.Combine(Environment.SystemDirectory, "cmd.exe");
+        WriteRawValue(existing + " --minimized");
+
+        CreateService(@"C:\Portable\LookAway.exe").CorrectStalePath();
+
+        Assert.Equal(existing + " --minimized", ReadRawValue());
+    }
+
+    /// <remarks>Ein Anführungszeichen ohne Gegenstück zählt bis zum Ende des Werts als Pfad.</remarks>
+    [Fact]
+    public void CorrectStalePath_WithAnUnclosedQuote_ReadsThePathToTheEnd()
+    {
+        string existing = Path.Combine(Environment.SystemDirectory, "cmd.exe");
+        WriteRawValue("\"" + existing);
+
+        CreateService(@"C:\Portable\LookAway.exe").CorrectStalePath();
+
+        Assert.Equal("\"" + existing, ReadRawValue());
+    }
+
+    /// <remarks>Ohne Eintrag gibt es nichts zu entfernen, und das ist kein Fehler.</remarks>
+    [Fact]
+    public void Disable_WithoutTheRunKeyEntry_DoesNotCreateIt()
+    {
+        CreateService(@"C:\Program Files\LookAway\LookAway.exe").Disable();
+
+        Assert.Null(ReadRawValue());
+    }
+
     [Fact]
     public void CorrectStalePath_WithoutEntry_CreatesNothing()
     {
@@ -149,6 +185,12 @@ public sealed class RegistryAutoStartServiceTests : IDisposable
             _valueName,
             () => executablePath,
             NullLogger<RegistryAutoStartService>.Instance);
+    }
+
+    private void WriteRawValue(string value)
+    {
+        using RegistryKey runKey = Registry.CurrentUser.CreateSubKey(RunKeyPath, writable: true);
+        runKey.SetValue(_valueName, value, RegistryValueKind.String);
     }
 
     private string? ReadRawValue()

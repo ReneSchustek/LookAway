@@ -115,6 +115,33 @@ public sealed class JsonLocalizationServiceTests
     public void EveryOverlayBackground_HasAGermanLabel(OverlayBackground background)
         => Assert.Contains(SettingsTextKeys.ForOverlayBackground(background), LoadKeys("de.json"));
 
+    /// <remarks>
+    /// Diese Schlüssel werden aus Enum-Namen gebildet und stehen deshalb in keiner Konstante. Kommt ein Wert
+    /// hinzu, ohne dass jemand die Texte ergänzt, zeigt die Oberfläche den Schlüssel statt der Beschriftung;
+    /// der Test fällt dann beim neuen Wert auf, in jeder Sprache einzeln.
+    /// </remarks>
+    [Theory]
+    [InlineData("de.json")]
+    [InlineData("en.json")]
+    [InlineData("fr.json")]
+    public void EveryEnumDerivedLabel_ExistsInEveryLanguage(string fileName)
+    {
+        HashSet<string> keys = LoadKeys(fileName);
+        List<string> derived =
+        [
+            .. Enum.GetValues<BreakModel>().Select(SettingsTextKeys.ForModel),
+            .. Enum.GetValues<SoundType>().Select(SettingsTextKeys.ForSound),
+            .. Enum.GetValues<AppTheme>().Select(SettingsTextKeys.ForTheme),
+            .. Enum.GetValues<Language>().Select(SettingsTextKeys.ForLanguage),
+            .. Enum.GetValues<UpdateCheckFrequency>().Select(SettingsTextKeys.ForFrequency),
+            .. Enum.GetValues<OverlayBackground>().Select(SettingsTextKeys.ForOverlayBackground),
+        ];
+
+        string[] missing = derived.Where(key => !keys.Contains(key)).ToArray();
+
+        Assert.True(missing.Length == 0, $"Fehlende Schlüssel in {fileName}: {string.Join(", ", missing)}");
+    }
+
     private static HashSet<string> LoadKeys(string fileName)
     {
         string resourceName = "LookAway.Data.Localization." + fileName;

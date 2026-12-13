@@ -33,7 +33,7 @@ public class HistoryAppendBenchmarks : TemporaryDirectoryBenchmark
         _pristine = Path.Combine(directory, "history.pristine.json");
         HistoryYear.WriteTo(_pristine, HistoryYear.Create(HistoryBenchmarks.Now));
         _repository = new JsonBreakHistoryRepository(_file, NullLogger<JsonBreakHistoryRepository>.Instance);
-        _next = new BreakSession(Guid.NewGuid(), HistoryBenchmarks.Now, HistoryBenchmarks.Now.AddMinutes(5), BreakModel.ClassicPomodoro, BreakOutcome.Taken);
+        _next = new BreakSession(new Guid("22222222-2222-2222-2222-222222222222"), HistoryBenchmarks.Now, HistoryBenchmarks.Now.AddMinutes(5), BreakModel.ClassicPomodoro, BreakOutcome.Taken);
     }
 
     /// <summary>Setzt die Historie vor jedem Durchgang auf den Jahresbestand zurück.</summary>

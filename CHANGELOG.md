@@ -8,13 +8,22 @@ die Versionierung an [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unveröffentlicht]
 
+## [1.5.2] – 2026-12-13
+
 ### Behoben
 
+- **Protokolldatei mit Größengrenze.** Eine Fehlerschleife konnte die Tagesdatei beliebig anwachsen lassen. Sie nimmt jetzt
+  höchstens 20 MB auf; danach steht ein Vermerk in der Datei, und weitere Meldungen entfallen bis Mitternacht.
 - **Logo in der Titelleiste.** Erinnerung, Einstellungen und Willkommensfenster zeigten oben links das
   Standardsymbol statt des LookAway-Logos.
 - **Autostart-Eintrag der installierten Fassung bleibt erhalten.** Startete eine zweite Kopie, etwa eine
   portable neben der installierten, schrieb sie den Eintrag auf ihren eigenen Ordner um. Ein Eintrag, dessen
   Ziel noch existiert, bleibt jetzt unberührt; korrigiert wird nur ein Eintrag mit fehlendem Ziel.
+
+### Geändert
+
+- **Aktuelle Bausteine.** Die Microsoft-Bibliotheken stehen auf Fassung 10.0.16, das Windows App SDK auf 2.7.2.
+  Am Verhalten ändert sich nichts.
 
 ## [1.5.1] – 2026-11-23
 
@@ -410,7 +419,8 @@ Erste vollständige Version.
 - Autostart mit Windows über den benutzerspezifischen Run-Eintrag
 - Distribution als portable ZIP und MSIX-Paket
 
-[Unveröffentlicht]: https://github.com/ReneSchustek/LookAway/compare/v1.5.1...HEAD
+[Unveröffentlicht]: https://github.com/ReneSchustek/LookAway/compare/v1.5.2...HEAD
+[1.5.2]: https://github.com/ReneSchustek/LookAway/compare/v1.5.1...v1.5.2
 [1.5.1]: https://github.com/ReneSchustek/LookAway/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/ReneSchustek/LookAway/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/ReneSchustek/LookAway/compare/v1.4.0...v1.4.1

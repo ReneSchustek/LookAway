@@ -50,26 +50,7 @@ internal static class ServiceRegistration
         ArgumentException.ThrowIfNullOrWhiteSpace(dataDirectory);
         ArgumentNullException.ThrowIfNull(appVersion);
 
-        string logDirectory = Path.Combine(dataDirectory, LogFolderName);
-        string crashDirectory = Path.Combine(logDirectory, CrashFolderName);
-        LogLevel minimumLevel = debugLogging ? LogLevel.Debug : LogLevel.Information;
-
-        _ = services.AddSingleton(_ => new RollingFileSink(logDirectory));
-        _ = services.AddSingleton(sp => new RollingFileLoggerProvider(
-            sp.GetRequiredService<RollingFileSink>(),
-            minimumLevel,
-            ownsSink: false));
-        _ = services.AddSingleton<ILoggerProvider>(sp => sp.GetRequiredService<RollingFileLoggerProvider>());
-
-        _ = services.AddLogging(builder =>
-        {
-            _ = builder.SetMinimumLevel(minimumLevel);
-            _ = builder.AddFilter("Microsoft", LogLevel.Warning);
-            _ = builder.AddFilter("System", LogLevel.Warning);
-        });
-
-        _ = services.AddSingleton<ICrashReporter>(_ => new CrashReporter(crashDirectory));
-        _ = services.AddSingleton<LogService>();
+        RegisterLogging(services, dataDirectory, debugLogging);
         _ = services.AddSingleton<ISettingsRepository, JsonSettingsRepository>();
 
         // Timer-Momentaufnahme: setzt den Countdown nach einem Neustart in derselben
@@ -81,9 +62,6 @@ internal static class ServiceRegistration
 
         // Erscheinungsbild (hell, dunkel oder nach Windows)
         _ = services.AddSingleton<ThemeService>();
-
-        // Anwendungsprotokoll für die Protokollansicht
-        _ = services.AddSingleton<ILogEntryReader>(_ => new RollingFileLogReader(logDirectory));
 
         // Sound-Optionen
         _ = services.AddSingleton<ISoundService>(sp =>
@@ -144,6 +122,36 @@ internal static class ServiceRegistration
         _ = services.AddSingleton<IPowerModeWatcher, WindowsPowerModeWatcher>();
         _ = services.AddSingleton<TimerService>();
         _ = services.AddSingleton<ITimerService>(sp => sp.GetRequiredService<TimerService>());
+    }
+
+    // Protokoll, Absturzbericht und Protokollansicht. Hier stehen die Pfade und die Protokollstufe,
+    // die Register selbst nicht berechnen soll, damit es nur aufzählt.
+    private static void RegisterLogging(IServiceCollection services, string dataDirectory, bool debugLogging)
+    {
+        string logDirectory = Path.Combine(dataDirectory, LogFolderName);
+        string crashDirectory = Path.Combine(logDirectory, CrashFolderName);
+        LogLevel minimumLevel = debugLogging ? LogLevel.Debug : LogLevel.Information;
+
+        _ = services.AddSingleton(_ => new RollingFileSink(logDirectory));
+        _ = services.AddSingleton(sp => new RollingFileLoggerProvider(
+            sp.GetRequiredService<RollingFileSink>(),
+            minimumLevel,
+            ownsSink: false));
+        _ = services.AddSingleton<ILoggerProvider>(sp => sp.GetRequiredService<RollingFileLoggerProvider>());
+
+        _ = services.AddLogging(builder =>
+        {
+            _ = builder.SetMinimumLevel(minimumLevel);
+            _ = builder.AddFilter("Microsoft", LogLevel.Warning);
+            _ = builder.AddFilter("System", LogLevel.Warning);
+        });
+
+        _ = services.AddSingleton<ICrashReporter>(_ => new CrashReporter(crashDirectory));
+        _ = services.AddSingleton<LogService>();
+        _ = services.AddSingleton<LogService>();
+
+        // Anwendungsprotokoll für die Protokollansicht
+        _ = services.AddSingleton<ILogEntryReader>(_ => new RollingFileLogReader(logDirectory));
     }
 
     /// <summary>

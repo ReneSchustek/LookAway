@@ -86,7 +86,7 @@ public sealed class JsonWorkTaskRepositoryTests : IDisposable
     {
         using JsonWorkTaskRepository repository = CreateRepository();
 
-        Assert.False(await repository.DeleteAsync(Guid.NewGuid(), TestContext.Current.CancellationToken));
+        Assert.False(await repository.DeleteAsync(new Guid("11111111-1111-1111-1111-111111111111"), TestContext.Current.CancellationToken));
     }
 
     [Fact]

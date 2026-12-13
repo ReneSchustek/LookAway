@@ -227,6 +227,62 @@ public sealed class RollingFileSinkTests : IDisposable
             () => new RollingFileSink(_logDirectory, retentionDays: 0));
     }
 
+    /// <remarks>
+    /// Eine Fehlerschleife darf die Platte nicht füllen: Ab der Größengrenze nimmt die Tagesdatei nichts
+    /// mehr auf, und eine einzige Zeile sagt, warum die Meldungen enden.
+    /// </remarks>
+    [Fact]
+    public void Write_AfterTheDailyFileReachedItsLimit_DropsFurtherMessagesAndNotesItOnce()
+    {
+        using RollingFileSink sink = new(_logDirectory, retentionDays: 7, maxFileBytes: 300);
+        DateTimeOffset timestamp = new(2026, 5, 10, 12, 0, 0, TimeSpan.Zero);
+
+        for (int index = 0; index < 20; index++)
+        {
+            sink.Write(timestamp, LogLevel.Information, "Schleife", "Füllmeldung " + index, null);
+        }
+
+        sink.Write(timestamp, LogLevel.Information, "Schleife", "SPÄTE-MELDUNG", null);
+
+        string content = ReadAllLogs();
+        Assert.DoesNotContain("SPÄTE-MELDUNG", content, StringComparison.Ordinal);
+        Assert.Equal(1, CountOccurrences(content, "Größengrenze erreicht"));
+    }
+
+    /// <remarks>Um Mitternacht beginnt eine neue Datei, und die Grenze gilt dort wieder von vorn.</remarks>
+    [Fact]
+    public void Write_OnTheNextDay_StartsANewFileDespiteTheLimitOfTheDayBefore()
+    {
+        using RollingFileSink sink = new(_logDirectory, retentionDays: 7, maxFileBytes: 300);
+        DateTimeOffset firstDay = new(2026, 5, 10, 23, 59, 0, TimeSpan.Zero);
+        DateTimeOffset nextDay = new(2026, 5, 11, 0, 1, 0, TimeSpan.Zero);
+
+        for (int index = 0; index < 20; index++)
+        {
+            sink.Write(firstDay, LogLevel.Information, "Schleife", "Füllmeldung " + index, null);
+        }
+
+        sink.Write(nextDay, LogLevel.Information, "Schleife", "NEUER-TAG", null);
+
+        string nextFile = File.ReadAllText(Path.Combine(_logDirectory, "lookaway-2026-05-11.log"));
+        Assert.Contains("NEUER-TAG", nextFile, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Constructor_RejectsANonPositiveSizeLimit()
+        => _ = Assert.Throws<ArgumentOutOfRangeException>(() => new RollingFileSink(_logDirectory, maxFileBytes: 0));
+
+    private static int CountOccurrences(string text, string fragment)
+    {
+        int count = 0;
+        for (int index = text.IndexOf(fragment, StringComparison.Ordinal); index >= 0; index = text.IndexOf(fragment, index + fragment.Length, StringComparison.Ordinal))
+        {
+            count++;
+        }
+
+        return count;
+    }
+
     private RollingFileSink CreateSink() => new(_logDirectory, retentionDays: 7);
 
     private string ReadAllLogs()

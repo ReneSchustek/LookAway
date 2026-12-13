@@ -52,7 +52,7 @@ Further views (break screen, settings, hotkeys) are in [`docs/screenshots/`](doc
 
 ## Installation
 
-The ready-to-run application is on the
+Current version: **[v1.5.2](https://github.com/ReneSchustek/LookAway/releases/latest)**. The ready-to-run application is on the
 [releases page](https://github.com/ReneSchustek/LookAway/releases/latest), as a **Setup.exe** and as a
 **portable ZIP**.
 
@@ -140,6 +140,17 @@ tools\publish-setup.ps1 -Version <version>
 Architecture, release, signature and measurements are described in
 [`docs/DEVELOPMENT.en.md`](docs/DEVELOPMENT.en.md); the version history is in
 [`CHANGELOG.en.md`](CHANGELOG.en.md).
+
+## Continuing development
+
+To pick the project up again:
+
+1. Clone the repository and run `dotnet build LookAway.slnx`. The tests run with `dotnet test`; a clean state
+   builds without warnings and passes every test.
+2. Quit the installed LookAway instance before starting from source (see [Development](#development)).
+3. Architecture, release, signature and measurements are in [`docs/DEVELOPMENT.en.md`](docs/DEVELOPMENT.en.md),
+   the history in [`CHANGELOG.en.md`](CHANGELOG.en.md). Released versions are on the
+   [releases page](https://github.com/ReneSchustek/LookAway/releases/latest); installed copies update from there.
 
 ## Limitations
 

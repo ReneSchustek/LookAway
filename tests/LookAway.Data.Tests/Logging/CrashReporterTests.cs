@@ -194,7 +194,7 @@ public sealed class CrashReporterTests : IDisposable
     public void HasUnresolvedCrashes_WithForeignCrashNewerThanMarker_ReturnsTrue()
     {
         _ = Directory.CreateDirectory(_crashDirectory);
-        DateTime marker = DateTime.UtcNow.AddMinutes(-10);
+        DateTime marker = new(2026, 8, 11, 12, 0, 0, DateTimeKind.Utc);
 
         string ackPath = Path.Combine(_crashDirectory, ".acknowledged");
         File.WriteAllText(ackPath, "bestätigt");
@@ -214,7 +214,7 @@ public sealed class CrashReporterTests : IDisposable
     public void HasUnresolvedCrashes_WithForeignCrashOlderThanMarker_ReturnsFalse()
     {
         _ = Directory.CreateDirectory(_crashDirectory);
-        DateTime marker = DateTime.UtcNow.AddMinutes(-10);
+        DateTime marker = new(2026, 8, 11, 12, 0, 0, DateTimeKind.Utc);
 
         string crashPath = Path.Combine(_crashDirectory, "crash-20260811-120000-000.json");
         File.WriteAllText(crashPath, "{}");

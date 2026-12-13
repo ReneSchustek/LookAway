@@ -119,7 +119,7 @@ LookAway protokolliert in eine tagesbasierte Datei pro Windows-Benutzer:
 
 - **Format pro Eintrag:** `[Timestamp ISO-8601 UTC] [Level] [p<Prozess-ID>] Category: Message` plus optional Stack-Trace
 - **Laufkennung:** Die Prozess-ID in der dritten Klammer hält auseinander, was alte Instanz, Update-Helfer und neue Instanz in dieselbe Tagesdatei schreiben; über sie lassen sich die Schritte eines Updates prozessübergreifend verfolgen. Ältere Zeilen ohne Kennung liest die Protokollansicht weiterhin
-- **Rotation:** täglich, alte Dateien (>7 Tage) werden beim ersten Schreibvorgang des Tages aufgeräumt
+- **Rotation:** täglich, alte Dateien (>7 Tage) werden beim ersten Schreibvorgang des Tages aufgeräumt. Eine Tagesdatei nimmt höchstens 20 MB auf; danach steht ein einziger Vermerk in der Datei, und weitere Meldungen entfallen bis Mitternacht
 - **Log-Level:** Debug-Build = `Debug`, Release = `Information`. Microsoft- und System-Kategorien standardmäßig auf `Warning`
 - **Sanitisierung:** der Windows-Benutzername und Pfade unter `%LOCALAPPDATA%`, `%APPDATA%`, `%USERPROFILE%` werden vor dem Schreiben durch generische Platzhalter ersetzt
 - **Robustheit:** IO-Fehler im Logger werden geschluckt — die Anwendung crasht nicht, wenn die Festplatte voll ist

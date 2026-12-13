@@ -118,7 +118,7 @@ LookAway logs into a per-day file per Windows user:
 
 - **Format per entry:** `[Timestamp ISO-8601 UTC] [Level] [p<process id>] Category: Message` plus an optional stack trace
 - **Run tag:** the process id in the third bracket keeps apart what the old instance, the update helper and the new instance write into the same daily file, and lets you follow the steps of an update across processes. The log view still reads older lines without the tag
-- **Rotation:** daily; old files (>7 days) are cleaned up on the first write of the day
+- **Rotation:** daily; old files (>7 days) are cleaned up on the first write of the day. A daily file takes at most 20 MB; after that a single note is written and further messages are dropped until midnight
 - **Log level:** Debug build = `Debug`, Release = `Information`. Microsoft and System categories default to `Warning`
 - **Sanitization:** the Windows user name and paths under `%LOCALAPPDATA%`, `%APPDATA%`, `%USERPROFILE%` are replaced with generic placeholders before writing
 - **Robustness:** IO errors in the logger are swallowed — the application does not crash when the disk is full

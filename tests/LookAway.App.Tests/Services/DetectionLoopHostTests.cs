@@ -89,6 +89,9 @@ public sealed class DetectionLoopHostTests : IDisposable
         _host.Dispose();
         await _timer.EventChannel.Writer.WriteAsync(new BreakCompletedEvent(), TestContext.Current.CancellationToken);
 
+        // Ein Ereignis, das nie ankommen darf, lässt sich nur über eine Frist belegen; das Ende der
+        // Schleifen meldet kein Signal. 200 ms sind ein Vielfaches der Zeit, die ein laufender
+        // Lesevorgang für die Weitergabe braucht.
         Task finished = await Task.WhenAny(_sink.FirstEvent, Task.Delay(TimeSpan.FromMilliseconds(200), TestContext.Current.CancellationToken));
         Assert.NotSame(_sink.FirstEvent, finished);
     }

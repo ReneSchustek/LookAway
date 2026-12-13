@@ -71,7 +71,9 @@ public sealed class AtomicFileTests : IDisposable
         FileStream blocker = new(_destinationPath, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
         Task replacing = AtomicFile.ReplaceWithRetryAsync(_sourcePath, _destinationPath, CancellationToken.None);
 
-        await Task.Delay(30, TestContext.Current.CancellationToken);
+        // Der erste Versuch läuft synchron bis zum ersten await und ist an der belegten Datei
+        // schon gescheitert, wenn der Aufruf zurückkehrt. Ein Warten vor der Freigabe wäre
+        // deshalb nur Zeitgeber, keine Voraussetzung.
         await blocker.DisposeAsync();
 
         await replacing.ConfigureAwait(true);

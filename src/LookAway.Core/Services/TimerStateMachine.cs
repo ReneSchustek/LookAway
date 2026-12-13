@@ -12,8 +12,8 @@ namespace LookAway.Core.Services;
 /// beginnen. Jeder Übergang meldet sein Ereignis über den übergebenen Kanal.
 /// </summary>
 /// <remarks>
-/// Nicht threadsicher: Der <see cref="TimerService"/> ruft ihn nur unter seiner Sperre auf und
-/// kümmert sich um Hintergrund-Takt, Energie-Ereignisse und den Ereignisstrom.
+/// Nicht threadsicher: Der <see cref="TimerService"/> ruft ihn nur unter seiner Sperre auf. Takt im
+/// Hintergrund, Energie-Ereignisse und der Ereignisstrom liegen dort, nicht hier.
 /// </remarks>
 internal sealed class TimerStateMachine
 {

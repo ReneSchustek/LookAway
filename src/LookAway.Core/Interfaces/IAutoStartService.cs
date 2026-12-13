@@ -34,6 +34,17 @@ public interface IAutoStartService
     void Enable();
 
     /// <summary>
+    /// Schreibt einen bestehenden Eintrag nur um, wenn die Datei, auf die er zeigt, nicht mehr
+    /// existiert (Anwendung verschoben oder an anderer Stelle neu installiert). Zeigt er auf eine
+    /// vorhandene Datei, bleibt er unberührt: Sonst überschriebe jede zweite Kopie, etwa eine
+    /// portable neben der installierten, bei ihrem Start den Eintrag der anderen.
+    /// </summary>
+    /// <exception cref="LookAway.Core.Exceptions.AutoStartException">
+    /// Der Autostart-Eintrag konnte nicht gelesen oder geschrieben werden.
+    /// </exception>
+    void CorrectStalePath();
+
+    /// <summary>
     /// Entfernt den Autostart-Eintrag des aktuellen Benutzers. Ein nicht
     /// vorhandener Eintrag ist kein Fehler.
     /// </summary>

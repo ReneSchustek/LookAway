@@ -8,6 +8,14 @@ and versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Logo in the title bar.** The reminder, the settings and the welcome window showed the default icon at
+  the top left instead of the LookAway logo.
+- **The installed copy's autostart entry is kept.** When a second copy started, for example a portable one
+  next to the installed one, it rewrote the entry to its own folder. An entry whose target still exists is now
+  left alone; only an entry with a missing target is corrected.
+
 ## [1.5.1] – 2026-11-23
 
 ### Changed

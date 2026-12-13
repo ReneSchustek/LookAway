@@ -92,8 +92,9 @@ public sealed class AutoStartCoordinator
 
         if (registryEnabled)
         {
-            // Pfadkorrektur: idempotent, schreibt nur bei veraltetem Eintrag.
-            _autoStartService.Enable();
+            // Pfadkorrektur nur für einen Eintrag, dessen Ziel es nicht mehr gibt. Ein Eintrag auf
+            // eine andere, vorhandene Kopie gehört dieser und bleibt stehen.
+            _autoStartService.CorrectStalePath();
         }
 
         return registryEnabled;

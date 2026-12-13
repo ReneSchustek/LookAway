@@ -48,6 +48,7 @@ internal sealed partial class SettingsWindow : Window
 
         RootGrid.DataContext = viewModel;
         Title = viewModel.Texts.Title;
+        WindowIcon.Apply(AppWindow);
 
         _panels = CreatePanelMap();
         ShowStoredOverlayColor();

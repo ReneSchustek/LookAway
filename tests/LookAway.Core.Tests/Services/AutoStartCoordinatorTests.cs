@@ -78,7 +78,8 @@ public sealed class AutoStartCoordinatorTests
         Assert.True(result);
         Assert.True(repository.PersistedAutoStart);
         Assert.Equal(1, repository.SaveCallCount);
-        Assert.True(autoStart.EnableCallCount >= 1);
+        Assert.Equal(1, autoStart.CorrectStalePathCallCount);
+        Assert.Equal(0, autoStart.EnableCallCount);
     }
 
     [Fact]
@@ -107,7 +108,8 @@ public sealed class AutoStartCoordinatorTests
 
         Assert.True(result);
         Assert.Equal(0, repository.SaveCallCount);
-        Assert.Equal(1, autoStart.EnableCallCount);
+        Assert.Equal(1, autoStart.CorrectStalePathCallCount);
+        Assert.Equal(0, autoStart.EnableCallCount);
     }
 
     [Fact]
@@ -122,6 +124,7 @@ public sealed class AutoStartCoordinatorTests
         Assert.False(result);
         Assert.Equal(0, repository.SaveCallCount);
         Assert.Equal(0, autoStart.EnableCallCount);
+        Assert.Equal(0, autoStart.CorrectStalePathCallCount);
     }
 
     private static AutoStartCoordinator CreateCoordinator(

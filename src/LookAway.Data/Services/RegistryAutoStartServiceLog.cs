@@ -29,4 +29,10 @@ internal static partial class RegistryAutoStartServiceLog
         Level = LogLevel.Debug,
         Message = "Autostart-Eintrag {ValueName} ist bereits aktuell; kein Schreibvorgang nötig.")]
     public static partial void AlreadyCurrent(ILogger logger, string valueName);
+
+    [LoggerMessage(
+        EventId = 3053,
+        Level = LogLevel.Debug,
+        Message = "Autostart-Eintrag {ValueName} zeigt auf eine vorhandene Datei; Pfad bleibt unverändert.")]
+    public static partial void TargetExists(ILogger logger, string valueName);
 }

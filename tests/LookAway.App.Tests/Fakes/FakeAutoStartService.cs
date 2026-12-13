@@ -22,6 +22,9 @@ internal sealed class FakeAutoStartService : IAutoStartService
     /// <summary>Anzahl der <see cref="Enable"/>-Aufrufe.</summary>
     public int EnableCallCount { get; private set; }
 
+    /// <summary>Anzahl der <see cref="CorrectStalePath"/>-Aufrufe.</summary>
+    public int CorrectStalePathCallCount { get; private set; }
+
     /// <summary>Anzahl der <see cref="Disable"/>-Aufrufe.</summary>
     public int DisableCallCount { get; private set; }
 
@@ -45,6 +48,9 @@ internal sealed class FakeAutoStartService : IAutoStartService
         EnableCallCount++;
         _enabled = true;
     }
+
+    /// <inheritdoc />
+    public void CorrectStalePath() => CorrectStalePathCallCount++;
 
     /// <inheritdoc />
     public void Disable()

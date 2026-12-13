@@ -8,6 +8,14 @@ die Versionierung an [Semantic Versioning](https://semver.org/lang/de/).
 
 ## [Unveröffentlicht]
 
+### Behoben
+
+- **Logo in der Titelleiste.** Erinnerung, Einstellungen und Willkommensfenster zeigten oben links das
+  Standardsymbol statt des LookAway-Logos.
+- **Autostart-Eintrag der installierten Fassung bleibt erhalten.** Startete eine zweite Kopie, etwa eine
+  portable neben der installierten, schrieb sie den Eintrag auf ihren eigenen Ordner um. Ein Eintrag, dessen
+  Ziel noch existiert, bleibt jetzt unberührt; korrigiert wird nur ein Eintrag mit fehlendem Ziel.
+
 ## [1.5.1] – 2026-11-23
 
 ### Geändert

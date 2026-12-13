@@ -34,6 +34,7 @@ internal sealed partial class WelcomeWindow : Window
 
         RootGrid.DataContext = viewModel;
         Title = viewModel.Title;
+        WindowIcon.Apply(AppWindow);
 
         _viewModel.Completed += OnCompleted;
 

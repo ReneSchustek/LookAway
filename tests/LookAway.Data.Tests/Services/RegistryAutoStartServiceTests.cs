@@ -111,6 +111,38 @@ public sealed class RegistryAutoStartServiceTests : IDisposable
         Assert.StartsWith("\"" + newPath + "\"", after, StringComparison.Ordinal);
     }
 
+    /// <remarks>Die portable Kopie startet, während die installierte vorhanden ist: deren Eintrag bleibt.</remarks>
+    [Fact]
+    public void CorrectStalePath_WhenTheEntryPointsToAnExistingFile_LeavesItUntouched()
+    {
+        string existing = Path.Combine(AppContext.BaseDirectory, "LookAway.Data.Tests.dll");
+        CreateService(existing).Enable();
+        string? before = ReadRawValue();
+
+        CreateService(@"C:\Portable\LookAway.exe").CorrectStalePath();
+
+        Assert.Equal(before, ReadRawValue());
+    }
+
+    [Fact]
+    public void CorrectStalePath_WhenTheEntryPointsToAMissingFile_WritesTheCurrentPath()
+    {
+        const string current = @"C:\Program Files\LookAway\LookAway.exe";
+        CreateService(@"C:\Gibt\Es\Nicht\LookAway.exe").Enable();
+
+        CreateService(current).CorrectStalePath();
+
+        Assert.StartsWith("\"" + current + "\"", ReadRawValue(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void CorrectStalePath_WithoutEntry_CreatesNothing()
+    {
+        CreateService(@"C:\Program Files\LookAway\LookAway.exe").CorrectStalePath();
+
+        Assert.Null(ReadRawValue());
+    }
+
     private RegistryAutoStartService CreateService(string executablePath)
     {
         return new RegistryAutoStartService(

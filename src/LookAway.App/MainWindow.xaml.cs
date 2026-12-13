@@ -17,6 +17,6 @@ internal sealed partial class MainWindow : Window
         InitializeComponent();
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
-        AppWindow.SetIcon("Assets/AppIcon.ico");
+        Views.WindowIcon.Apply(AppWindow);
     }
 }

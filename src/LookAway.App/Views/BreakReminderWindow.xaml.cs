@@ -42,6 +42,7 @@ internal sealed partial class BreakReminderWindow : Window
         InitializeComponent();
 
         Title = "LookAway";
+        WindowIcon.Apply(AppWindow);
         TitleText.Text = localization.GetText(ReminderTextKeys.Title);
         HintText.Text = localization.GetText(viewModel.HintKey);
         StartButton.Content = localization.GetText(ReminderTextKeys.StartBreak);

@@ -110,6 +110,29 @@ public sealed class RegistryAutoStartService : IAutoStartService
     }
 
     /// <inheritdoc />
+    public void CorrectStalePath()
+    {
+        string? target = TranslateRegistryErrors(ReadFailedMessage, () =>
+        {
+            using RegistryKey? runKey = Registry.CurrentUser.OpenSubKey(RunKeyPath, writable: false);
+            return runKey?.GetValue(_valueName) as string;
+        });
+
+        if (string.IsNullOrWhiteSpace(target))
+        {
+            return;
+        }
+
+        if (File.Exists(ExtractExecutablePath(target)))
+        {
+            RegistryAutoStartServiceLog.TargetExists(_logger, _valueName);
+            return;
+        }
+
+        Enable();
+    }
+
+    /// <inheritdoc />
     public void Disable()
     {
         _ = TranslateRegistryErrors(DeleteFailedMessage, () =>
@@ -157,6 +180,25 @@ public sealed class RegistryAutoStartService : IAutoStartService
     private static string BuildRunCommand(string executablePath)
     {
         return string.Concat("\"", executablePath, "\" ", StartArgument);
+    }
+
+    /// <summary>
+    /// Liest den Programmpfad aus einem Registry-Wert: das Anführungszeichen-Paar am Anfang, sonst
+    /// der Wert bis zum ersten Leerzeichen.
+    /// </summary>
+    /// <param name="runCommand">Der gespeicherte Befehlszeilen-String.</param>
+    /// <returns>Der Pfad zur ausführbaren Datei.</returns>
+    private static string ExtractExecutablePath(string runCommand)
+    {
+        string trimmed = runCommand.Trim();
+        if (trimmed.StartsWith('"'))
+        {
+            int closing = trimmed.IndexOf('"', 1);
+            return closing > 0 ? trimmed[1..closing] : trimmed[1..];
+        }
+
+        int space = trimmed.IndexOf(' ', StringComparison.Ordinal);
+        return space > 0 ? trimmed[..space] : trimmed;
     }
 
     /// <summary>

@@ -8,6 +8,15 @@ et la gestion des versions suit [Semantic Versioning](https://semver.org/lang/fr
 
 ## [Non publié]
 
+### Corrigé
+
+- **Logo dans la barre de titre.** Le rappel, les paramètres et la fenêtre de bienvenue affichaient en haut à
+  gauche l'icône par défaut au lieu du logo LookAway.
+- **L'entrée de démarrage automatique de la copie installée est conservée.** Au démarrage d'une seconde copie,
+  par exemple une copie portable à côté de la copie installée, celle-ci réécrivait l'entrée vers son propre
+  dossier. Une entrée dont la cible existe encore reste désormais intacte ; seule une entrée dont la cible
+  est introuvable est corrigée.
+
 ## [1.5.1] – 2026-11-23
 
 ### Modifié
